@@ -55,7 +55,11 @@ describe("resolveWithEngines", () => {
       (_url: string, init?: RequestInit) =>
         new Promise<Response>((_, reject) => init?.signal?.addEventListener("abort", () => reject(new Error("aborted")))),
     );
-    const result = await resolveWithEngines("https://youtu.be/x", opts, { engines: ["https://e1.x/"], fetch: fetchMock, timeoutMs: 20 });
+    const result = await resolveWithEngines("https://youtu.be/x", opts, {
+      engines: ["https://e1.x/"],
+      fetch: fetchMock as unknown as typeof fetch,
+      timeoutMs: 20,
+    });
     expect(result).toEqual({ kind: "error", code: "engine_unreachable" });
   });
 
