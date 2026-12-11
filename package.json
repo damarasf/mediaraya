@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "mock:cobalt": "node scripts/mock-cobalt.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",

@@ -67,7 +67,7 @@ describe("resolve handler", () => {
     expect(d.resolve).toHaveBeenCalledWith(
       "https://youtu.be/x",
       { mode: "auto", videoQuality: "1080", audioFormat: "mp3", audioBitrate: "128", filenameStyle: "basic" },
-      { engines: ["https://e1.x/"], apiKey: "k" },
+      { engines: ["https://e1.x/"], apiKey: "k", alwaysProxy: false },
     );
   });
 

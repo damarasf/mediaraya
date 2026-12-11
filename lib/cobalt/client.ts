@@ -11,6 +11,8 @@ type EngineOptions = {
   apiKey?: string;
   fetch?: typeof fetch;
   timeoutMs?: number;
+  /** Paksa semua file lewat tunnel mesin (nama file konsisten, unduh massal andal). */
+  alwaysProxy?: boolean;
 };
 
 function headers(apiKey?: string): Headers {
@@ -44,7 +46,7 @@ export async function resolveWithEngines(url: string, options: ResolveOptions, o
   for (const engine of opts.engines) {
     let json: unknown;
     try {
-      json = await fetchJson(doFetch, engine, { method: "POST", headers: headers(opts.apiKey), body: JSON.stringify(toCobaltBody(url, options)) }, timeoutMs);
+      json = await fetchJson(doFetch, engine, { method: "POST", headers: headers(opts.apiKey), body: JSON.stringify(toCobaltBody(url, options, { alwaysProxy: opts.alwaysProxy })) }, timeoutMs);
     } catch {
       continue;
     }

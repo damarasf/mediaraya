@@ -4,8 +4,9 @@ const PICKER_TYPES = new Set(["photo", "video", "gif"]);
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 const str = (v: unknown): string | undefined => (typeof v === "string" && v.length > 0 ? v : undefined);
 
-export function toCobaltBody(url: string, o: ResolveOptions): Record<string, unknown> {
+export function toCobaltBody(url: string, o: ResolveOptions, extra: { alwaysProxy?: boolean } = {}): Record<string, unknown> {
   return {
+    ...(extra.alwaysProxy ? { alwaysProxy: true } : {}),
     url,
     downloadMode: o.mode,
     videoQuality: o.videoQuality,

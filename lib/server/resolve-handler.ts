@@ -9,10 +9,11 @@ import {
 export type ResolveDeps = {
   engines: string[];
   apiKey?: string;
+  alwaysProxy?: boolean;
   limiter: RateLimiter;
   turnstileSecret?: string;
   verifyTurnstile: (token: string, ip: string) => Promise<boolean>;
-  resolve: (url: string, options: ResolveOptions, engine: { engines: string[]; apiKey?: string }) => Promise<ResolveResult>;
+  resolve: (url: string, options: ResolveOptions, engine: { engines: string[]; apiKey?: string; alwaysProxy: boolean }) => Promise<ResolveResult>;
   /** Dipanggil bila mesin utama menyatakan layanan tidak didukung (tahap fallback). */
   fallback?: (url: string, options: ResolveOptions) => Promise<ResolveResult | null>;
 };
@@ -84,7 +85,7 @@ export function createResolveHandler(deps: ResolveDeps) {
 
     let result: ResolveResult;
     try {
-      result = await deps.resolve(valid.url.href, body.options, { engines: deps.engines, apiKey: deps.apiKey });
+      result = await deps.resolve(valid.url.href, body.options, { engines: deps.engines, apiKey: deps.apiKey, alwaysProxy: Boolean(deps.alwaysProxy) });
     } catch {
       console.error("[resolve] engine call failed");
       result = { kind: "error", code: "engine_unreachable" };

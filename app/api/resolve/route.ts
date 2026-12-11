@@ -10,6 +10,7 @@ export async function POST(request: Request): Promise<Response> {
   const handler = createResolveHandler({
     engines: env.engines,
     apiKey: env.apiKey,
+    alwaysProxy: env.alwaysProxy,
     limiter: getLimiter("resolve", env),
     turnstileSecret: env.turnstileSecret,
     verifyTurnstile: (token, ip) => verifyTurnstile(env.turnstileSecret ?? "", token, ip),

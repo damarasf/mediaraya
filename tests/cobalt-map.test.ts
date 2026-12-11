@@ -70,6 +70,14 @@ describe("toCobaltBody", () => {
   });
 });
 
+describe("toCobaltBody alwaysProxy", () => {
+  it("adds alwaysProxy only when requested", () => {
+    const o = { mode: "auto", videoQuality: "1080", audioFormat: "mp3", audioBitrate: "128", filenameStyle: "basic" } as const;
+    expect(toCobaltBody("https://a.b/c", o, { alwaysProxy: true }).alwaysProxy).toBe(true);
+    expect("alwaysProxy" in toCobaltBody("https://a.b/c", o)).toBe(false);
+  });
+});
+
 describe("errorGroup", () => {
   it.each([
     ["link.invalid", "invalid_link"],

@@ -2,6 +2,7 @@
 export type ServerEnv = {
   engines: string[];
   apiKey?: string;
+  alwaysProxy: boolean;
   rateLimitMax: number;
   rateLimitWindow: number;
   upstash?: { url: string; token: string };
@@ -24,6 +25,7 @@ export function getServerEnv(env: NodeJS.ProcessEnv = process.env): ServerEnv {
   return {
     engines,
     apiKey: env.COBALT_API_KEY || undefined,
+    alwaysProxy: ["1", "true", "yes"].includes((env.COBALT_ALWAYS_PROXY ?? "").toLowerCase()),
     rateLimitMax: num(env.RATE_LIMIT_MAX, 20),
     rateLimitWindow: num(env.RATE_LIMIT_WINDOW, 60),
     upstash:

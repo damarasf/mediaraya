@@ -6,8 +6,8 @@ export async function GET(): Promise<Response> {
   const env = getServerEnv();
   const info = await getServices({ engines: env.engines, apiKey: env.apiKey });
   const body = info
-    ? { services: info.services, version: info.version, fallback: Boolean(env.fallbackUrl) }
-    : { services: [], version: "", fallback: Boolean(env.fallbackUrl), error: "engine_unreachable" };
+    ? { services: info.services, version: info.version, fallback: Boolean(env.fallbackUrl), alwaysProxy: env.alwaysProxy }
+    : { services: [], version: "", fallback: Boolean(env.fallbackUrl), alwaysProxy: env.alwaysProxy, error: "engine_unreachable" };
   return Response.json(body, {
     status: info ? 200 : 502,
     headers: { "cache-control": info ? "public, s-maxage=3600, stale-while-revalidate=86400" : "no-store" },
