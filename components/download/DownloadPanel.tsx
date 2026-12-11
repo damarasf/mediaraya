@@ -10,7 +10,7 @@ import { format } from "@/lib/i18n";
 import { useI18n } from "@/lib/client/i18n";
 import { requestResolve } from "@/lib/client/resolve";
 import { triggerDownload } from "@/lib/client/trigger-download";
-import { getTurnstileToken } from "@/lib/client/turnstile";
+import { turnstileToken } from "@/lib/client/turnstile";
 import { useEngineInfo } from "@/lib/client/engine-info";
 import { fetchPreview } from "@/lib/client/preview";
 import { loadSettings, type Settings } from "@/lib/storage/settings";
@@ -78,8 +78,7 @@ export function DownloadPanel() {
 
       let res: ResolveResult;
       try {
-        const turnstileToken = await getTurnstileToken().catch(() => undefined);
-        res = await requestResolve(url, current, { turnstileToken, signal: controller.signal });
+        res = await requestResolve(url, current, { getToken: turnstileToken, signal: controller.signal });
       } catch {
         return; // dibatalkan oleh permintaan yang lebih baru
       }

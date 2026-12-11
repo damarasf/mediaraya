@@ -10,6 +10,7 @@ import { errorGroup } from "@/lib/cobalt/errors";
 import { format } from "@/lib/i18n";
 import { useI18n } from "@/lib/client/i18n";
 import { requestResolve } from "@/lib/client/resolve";
+import { turnstileToken } from "@/lib/client/turnstile";
 import { triggerDownload } from "@/lib/client/trigger-download";
 import { loadSettings } from "@/lib/storage/settings";
 import { addHistory } from "@/lib/storage/history";
@@ -44,7 +45,7 @@ export function BulkQueue() {
     setRunning(true);
     setItems(start);
     await runBulk(start, {
-      resolve: (url) => requestResolve(url, settings),
+      resolve: (url) => requestResolve(url, settings, { getToken: turnstileToken }),
       onUpdate: setItems,
       sleep,
       shouldStop: () => stopRef.current,

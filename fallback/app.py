@@ -33,6 +33,7 @@ DURATION_LIMIT = int(os.environ.get("DURATION_LIMIT", "10800"))
 TOKEN_TTL = int(os.environ.get("TUNNEL_LIFESPAN", "90"))
 MAX_JOBS = int(os.environ.get("MAX_JOBS", "2"))
 MAX_FILESIZE = int(os.environ.get("MAX_FILESIZE_MB", "2048")) * 1024 * 1024
+WORKDIR_MAX_AGE = int(os.environ.get("WORKDIR_MAX_AGE", "21600"))
 
 Mode = Literal["auto", "audio", "mute"]
 Quality = Literal["max", "4320", "2160", "1440", "1080", "720", "480", "360", "240", "144"]
@@ -77,6 +78,37 @@ def error(code: str, context: Optional[dict] = None) -> JSONResponse:
 
 # ---------- keamanan ----------
 
+def _is_global_ip(value: str) -> bool:
+    ip = ipaddress.ip_address(value.split("%")[0])
+    if isinstance(ip, ipaddress.IPv6Address) and ip.ipv4_mapped:
+        ip = ip.ipv4_mapped
+    return ip.is_global
+
+
+_system_getaddrinfo = socket.getaddrinfo
+
+
+def guarded_getaddrinfo(host, *args, **kwargs):
+    """Resolusi DNS yang menolak alamat non-publik.
+
+    Dipasang untuk seluruh proses, sehingga yt-dlp ikut terlindungi saat mengunduh
+    (mencegah DNS rebinding antara pemeriksaan link dan unduhan). Lookup pasif untuk
+    bind server (host kosong atau AI_PASSIVE) tidak diperiksa.
+    """
+    flags = kwargs.get("flags", args[3] if len(args) > 3 else 0)
+    infos = _system_getaddrinfo(host, *args, **kwargs)
+    if host is None or (flags or 0) & socket.AI_PASSIVE:
+        return infos
+    for info in infos:
+        if not _is_global_ip(str(info[4][0])):
+            raise socket.gaierror(socket.EAI_NONAME, "blocked non-public address")
+    return infos
+
+
+socket.getaddrinfo = guarded_getaddrinfo
+EGRESS_GUARD_INSTALLED = True
+
+
 def check_key(authorization: Optional[str]) -> None:
     expected = f"Api-Key {API_KEY}"
     if not API_KEY or not authorization or not hmac.compare_digest(authorization.encode(), expected.encode()):
@@ -98,13 +130,7 @@ def is_public_url(url: str) -> bool:
         infos = socket.getaddrinfo(host, None)
     except OSError:
         return False
-    for info in infos:
-        ip = ipaddress.ip_address(info[4][0].split("%")[0])
-        if isinstance(ip, ipaddress.IPv6Address) and ip.ipv4_mapped:
-            ip = ip.ipv4_mapped
-        if not ip.is_global:
-            return False
-    return True
+    return all(_is_global_ip(str(info[4][0])) for info in infos)
 
 
 # ---------- yt-dlp ----------
@@ -174,10 +200,34 @@ def download(job: Job, workdir: str) -> str:
             opts["postprocessor_args"] = {"merger": ["-an"]}
     with yt_dlp.YoutubeDL(opts) as ydl:
         ydl.download([job.url])
-    files = [f for f in os.listdir(workdir) if not f.endswith((".part", ".ytdl"))]
+    return pick_output(workdir)
+
+
+_OUTPUT = re.compile(r"media\.[A-Za-z0-9]+")
+
+
+def pick_output(workdir: str) -> str:
+    """File hasil akhir: media.<ext>, bukan potongan format (media.f137.mp4) atau .part."""
+    files = [os.path.join(workdir, f) for f in os.listdir(workdir) if _OUTPUT.fullmatch(f)]
     if not files:
         raise RuntimeError("no output")
-    return os.path.join(workdir, files[0])
+    return max(files, key=os.path.getmtime)
+
+
+def sweep_workdirs() -> None:
+    """Hapus folder kerja lama yang tertinggal (misalnya unduhan yang dibatalkan klien)."""
+    root = tempfile.gettempdir()
+    cutoff = time.time() - WORKDIR_MAX_AGE
+    try:
+        entries = list(os.scandir(root))
+    except OSError:
+        return
+    for entry in entries:
+        try:
+            if entry.name.startswith("mr-") and entry.is_dir(follow_symlinks=False) and entry.stat().st_mtime < cutoff:
+                shutil.rmtree(entry.path, ignore_errors=True)
+        except OSError:
+            continue
 
 
 # ---------- nama file ----------
@@ -201,6 +251,7 @@ def _sweep() -> None:
     for token, job in list(TOKENS.items()):
         if now - job.created > TOKEN_TTL:
             TOKENS.pop(token, None)
+    sweep_workdirs()
 
 
 @app.get("/health")
@@ -245,11 +296,21 @@ async def file(token: str):
     if job is None:
         raise HTTPException(status_code=404, detail="expired")
     workdir = tempfile.mkdtemp(prefix="mr-")
-    cleanup = BackgroundTask(shutil.rmtree, workdir, ignore_errors=True)
+    handed_off = False
     try:
         async with SLOTS:
             path = await asyncio.to_thread(download, job, workdir)
+        response = FileResponse(
+            path,
+            filename=job.filename,
+            background=BackgroundTask(shutil.rmtree, workdir, ignore_errors=True),
+            headers={"Cache-Control": "no-store"},
+        )
+        handed_off = True
+        return response
     except Exception:  # noqa: BLE001
-        shutil.rmtree(workdir, ignore_errors=True)
         raise HTTPException(status_code=502, detail="download failed")
-    return FileResponse(path, filename=job.filename, background=cleanup, headers={"Cache-Control": "no-store"})
+    finally:
+        # Juga saat klien memutus koneksi (CancelledError bukan turunan Exception).
+        if not handed_off:
+            shutil.rmtree(workdir, ignore_errors=True)

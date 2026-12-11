@@ -1,17 +1,24 @@
 import { RETRYABLE_CODES } from "@/lib/cobalt/errors";
 import type { ResolveOptions, ResolveResult } from "@/lib/cobalt/types";
 
-type Deps = { fetch?: typeof fetch; sleep?: (ms: number) => Promise<void>; turnstileToken?: string; signal?: AbortSignal };
+type Deps = {
+  fetch?: typeof fetch;
+  sleep?: (ms: number) => Promise<void>;
+  /** Token Turnstile sekali pakai; dipanggil sebelum setiap percobaan (termasuk coba ulang). */
+  getToken?: () => Promise<string | undefined>;
+  signal?: AbortSignal;
+};
 
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 async function once(url: string, options: ResolveOptions, deps: Deps): Promise<ResolveResult> {
   const doFetch = deps.fetch ?? fetch;
   try {
+    const turnstileToken = deps.getToken ? await deps.getToken() : undefined;
     const res = await doFetch("/api/resolve", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ url, ...options, ...(deps.turnstileToken ? { turnstileToken: deps.turnstileToken } : {}) }),
+      body: JSON.stringify({ url, ...options, ...(turnstileToken ? { turnstileToken } : {}) }),
       signal: deps.signal,
     });
     const data = (await res.json()) as ResolveResult;

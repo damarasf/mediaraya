@@ -1,5 +1,6 @@
 """Tes mesin cadangan. yt-dlp di-mock sehingga tidak ada akses internet."""
 import os
+import time
 
 os.environ["FALLBACK_API_KEY"] = "test-key"
 
@@ -99,3 +100,58 @@ def test_format_selection():
     assert service.format_for("auto", "720") == "bestvideo[height<=720]+bestaudio/best[height<=720]/best"
     assert service.format_for("mute", "max") == "bestvideo/best"
     assert service.format_for("audio", "1080") == "bestaudio/best"
+
+
+def test_egress_guard_blocks_names_resolving_to_internal_addresses(monkeypatch):
+    # Melindungi dari DNS rebinding: setiap resolusi nama di proses ini (termasuk milik
+    # yt-dlp saat mengunduh) ditolak bila mengarah ke alamat non-publik.
+    monkeypatch.setattr(service, "_system_getaddrinfo", lambda host, *a, **k: [(2, 1, 6, "", ("169.254.169.254", 0))])
+    try:
+        service.guarded_getaddrinfo("rebind.example.net", 443)
+    except OSError:
+        pass
+    else:
+        raise AssertionError("internal address was not blocked")
+    monkeypatch.setattr(service, "_system_getaddrinfo", lambda host, *a, **k: [(2, 1, 6, "", ("93.184.215.14", 0))])
+    assert service.guarded_getaddrinfo("ok.example.net", 443)[0][4][0] == "93.184.215.14"
+
+
+def test_guard_is_installed_process_wide():
+    import socket as real_socket
+
+    assert service.guarded_getaddrinfo is not None
+    assert service.EGRESS_GUARD_INSTALLED is True
+    assert real_socket.getaddrinfo in (service.guarded_getaddrinfo, _fake_getaddrinfo)
+
+
+def test_pick_output_ignores_intermediate_format_files(tmp_path):
+    for name in ["media.f137.mp4", "media.f140.m4a", "media.mp4", "media.mp4.part"]:
+        (tmp_path / name).write_bytes(b"x")
+    assert service.pick_output(str(tmp_path)).endswith("/media.mp4")
+
+
+def test_sweep_removes_stale_workdirs(tmp_path, monkeypatch):
+    monkeypatch.setattr(service.tempfile, "gettempdir", lambda: str(tmp_path))
+    old = tmp_path / "mr-old"
+    new = tmp_path / "mr-new"
+    other = tmp_path / "keep-me"
+    for d in (old, new, other):
+        d.mkdir()
+    past = time.time() - service.WORKDIR_MAX_AGE - 5
+    os.utime(old, (past, past))
+    os.utime(other, (past, past))
+    service.sweep_workdirs()
+    assert not old.exists()
+    assert new.exists() and other.exists()
+
+
+def test_failed_download_leaves_no_workdir(tmp_path, monkeypatch):
+    monkeypatch.setattr(service.tempfile, "tempdir", str(tmp_path))
+
+    def boom(job, workdir):
+        raise RuntimeError("yt-dlp failed")
+
+    monkeypatch.setattr(service, "download", boom)
+    token = client.post("/resolve", json=body(), headers=AUTH).json()["url"].split("/")[-1]
+    assert client.get(f"/file/{token}").status_code == 502
+    assert list(tmp_path.iterdir()) == []

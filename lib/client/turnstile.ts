@@ -11,6 +11,9 @@ declare global {
 }
 
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+/** Pembungkus aman untuk requestResolve: kegagalan widget berarti tanpa token. */
+export const turnstileToken = () => getTurnstileToken().catch(() => undefined);
+
 let scriptPromise: Promise<void> | null = null;
 
 function loadScript(): Promise<void> {
