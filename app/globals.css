@@ -25,6 +25,7 @@
   --radius-panel: var(--radius-panel);
 }
 
+@layer base {
 html,
 body {
   overflow-x: clip;
@@ -61,7 +62,9 @@ p {
   background: var(--color-accent-soft);
   color: var(--color-ink);
 }
+}
 
+@layer components {
 /* Panel "gerbang": sudut atas melengkung seperti ambang pintu, menggema logo. */
 .gate {
   border-radius: 28px 28px var(--radius-panel) var(--radius-panel);
@@ -74,6 +77,7 @@ p {
   .gate {
     border-radius: 44px 44px var(--radius-panel) var(--radius-panel);
   }
+}
 }
 
 /* Panah logo turun satu kali saat link berhasil diproses. */
@@ -93,11 +97,13 @@ p {
   to { background-position: -200% 0; }
 }
 
+@layer components {
 .skeleton {
   background: linear-gradient(90deg, var(--color-paper-2) 25%, var(--color-line) 50%, var(--color-paper-2) 75%);
   background-size: 200% 100%;
   animation: mr-shimmer 1.4s linear infinite;
   border-radius: var(--radius-control);
+}
 }
 
 @media (prefers-reduced-motion: reduce) {
