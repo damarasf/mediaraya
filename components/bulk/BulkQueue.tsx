@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { reuseHref } from "@/lib/links/share";
 import { ArrowClockwise, ArrowSquareOut, CheckCircle, CircleNotch, Clock, Stop, Stack, WarningCircle } from "@phosphor-icons/react";
 import { dedupeLinks } from "@/lib/links/normalize";
 import { detectPlatform } from "@/lib/platforms";
@@ -157,7 +158,7 @@ export function BulkQueue() {
                   ) : null}
                   {item.status === "picker" ? (
                     <Link
-                      href={`/?u=${encodeURIComponent(item.url)}`}
+                      href={reuseHref(item.url)}
                       className="inline-flex h-11 items-center rounded-full px-3 text-sm font-medium text-accent-text hover:bg-accent-soft"
                     >
                       {t.bulk.openSingle}

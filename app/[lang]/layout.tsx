@@ -7,6 +7,7 @@ import { I18nProvider } from "@/lib/client/i18n";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileTabBar } from "@/components/layout/MobileTabBar";
+import { ServiceWorker } from "@/components/layout/ServiceWorker";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
@@ -77,6 +78,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           </main>
           <SiteFooter />
           <MobileTabBar />
+          <ServiceWorker />
         </I18nProvider>
       </body>
     </html>

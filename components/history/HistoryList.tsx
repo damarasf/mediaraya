@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { reuseHref } from "@/lib/links/share";
 import { ArrowClockwise, ClockCounterClockwise, Trash, X } from "@phosphor-icons/react";
 import { useI18n } from "@/lib/client/i18n";
 import { useHistory } from "@/lib/client/history-store";
@@ -90,7 +91,7 @@ export function HistoryList() {
                   </p>
                 </div>
                 <Link
-                  href={`/?u=${encodeURIComponent(entry.url)}`}
+                  href={reuseHref(entry.url)}
                   aria-label={`${t.history.reuse}: ${entry.filename || entry.url}`}
                   className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-accent-text hover:bg-accent-soft"
                 >

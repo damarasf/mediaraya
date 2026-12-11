@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 
 import { ClipboardText, DownloadSimple, MagicWand, MusicNotes, SpeakerSlash, X } from "@phosphor-icons/react";
 import { AUDIO_BITRATES, AUDIO_FORMATS, VIDEO_QUALITIES, type DownloadMode, type ResolveResult } from "@/lib/cobalt/types";
 import { extractUrl, validateUrl } from "@/lib/security/url";
+import { readLinkFromHash } from "@/lib/links/share";
 import { detectPlatform, platformLabel } from "@/lib/platforms";
 import { format } from "@/lib/i18n";
 import { useI18n } from "@/lib/client/i18n";
@@ -112,15 +113,23 @@ export function DownloadPanel() {
     [submit, t.form.invalidUrl],
   );
 
-  // Link dari Share Target (/bagikan) atau riwayat: /?u=<link>
+  // Link dari Share Target (/bagikan) atau riwayat: /#u=<link> (fragmen tidak pernah sampai ke server).
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const shared = params.get("u");
-    if (shared) {
+    const take = () => {
+      if (window.location.hash === "#bagikan-kosong") {
+        window.history.replaceState(null, "", window.location.pathname);
+        setInlineError(t.share.none);
+        return;
+      }
+      const shared = readLinkFromHash(window.location.hash);
+      if (!shared) return;
       window.history.replaceState(null, "", window.location.pathname);
       queueMicrotask(() => submitText(shared));
-    }
-  }, [submitText]);
+    };
+    take();
+    window.addEventListener("hashchange", take);
+    return () => window.removeEventListener("hashchange", take);
+  }, [submitText, t.share.none]);
 
   // Ctrl/Cmd+V di mana saja (di luar kolom isian) langsung memproses link.
   useEffect(() => {
