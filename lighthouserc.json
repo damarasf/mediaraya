@@ -1,0 +1,20 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "MOCK_COBALT_PORT=9101 node scripts/mock-cobalt.mjs & pnpm start --port 3300",
+      "startServerReadyPattern": "Ready",
+      "url": ["http://localhost:3300/en", "http://localhost:3300/en/massal"],
+      "numberOfRuns": 1,
+      "settings": { "formFactor": "mobile", "screenEmulation": { "mobile": true, "width": 360, "height": 740, "deviceScaleFactor": 2, "disabled": false } }
+    },
+    "assert": {
+      "assertions": {
+        "categories:performance": ["error", { "minScore": 0.9 }],
+        "categories:accessibility": ["error", { "minScore": 0.9 }],
+        "categories:best-practices": ["warn", { "minScore": 0.9 }],
+        "categories:seo": ["warn", { "minScore": 0.9 }]
+      }
+    },
+    "upload": { "target": "filesystem", "outputDir": ".lighthouseci" }
+  }
+}

@@ -1,0 +1,10 @@
+# Tidak dibutuhkan untuk build situs.
+engine/
+fallback/
+e2e/
+tests/
+docs/
+.github/
+.lighthouseci/
+test-results/
+playwright-report/
