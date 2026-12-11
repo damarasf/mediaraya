@@ -119,7 +119,7 @@ const en: Dictionary = {
     clear: "Clear",
     status: { queued: "Queued", working: "Working", done: "Done", picker: "Choose items", error: "Failed" },
     summary: "{done} done, {failed} failed of {total}",
-    pickerNote: "This post has several items. Open it on the Download page to choose.",
+    pickerNote: "Several items. Open to choose.",
     openSingle: "Open",
   },
   history: {
@@ -128,7 +128,6 @@ const en: Dictionary = {
     empty: "No history yet. Your downloads will show up here.",
     emptyCta: "Start downloading",
     clear: "Clear all",
-    clearConfirm: "Clear all history? This cannot be undone.",
     remove: "Remove from history",
     reuse: "Process again",
     removed: "History cleared.",
@@ -163,7 +162,7 @@ const en: Dictionary = {
     engineDown: "Engine unreachable",
     poweredBy: "Powered by cobalt",
   },
-  common: { back: "Back", close: "Close", loading: "Loading", copy: "Copy", copied: "Copied" },
+  common: { back: "Back", close: "Close", loading: "Loading", copy: "Copy", copied: "Copied", undo: "Undo" },
 };
 
 export default en;

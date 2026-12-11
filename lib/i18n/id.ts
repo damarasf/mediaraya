@@ -117,7 +117,7 @@ const id = {
     clear: "Kosongkan",
     status: { queued: "Menunggu", working: "Memproses", done: "Selesai", picker: "Pilih item", error: "Gagal" },
     summary: "{done} selesai, {failed} gagal dari {total}",
-    pickerNote: "Post berisi beberapa item. Buka di halaman Unduh untuk memilih.",
+    pickerNote: "Berisi beberapa item. Buka untuk memilih.",
     openSingle: "Buka",
   },
   history: {
@@ -126,7 +126,6 @@ const id = {
     empty: "Belum ada riwayat. Unduhan Anda akan muncul di sini.",
     emptyCta: "Mulai unduh",
     clear: "Hapus semua",
-    clearConfirm: "Hapus semua riwayat? Tindakan ini tidak bisa dibatalkan.",
     remove: "Hapus dari riwayat",
     reuse: "Proses lagi",
     removed: "Riwayat dihapus.",
@@ -161,7 +160,7 @@ const id = {
     engineDown: "Mesin tidak terjangkau",
     poweredBy: "Ditenagai cobalt",
   },
-  common: { back: "Kembali", close: "Tutup", loading: "Memuat", copy: "Salin", copied: "Tersalin" },
+  common: { back: "Kembali", close: "Tutup", loading: "Memuat", copy: "Salin", copied: "Tersalin", undo: "Urungkan" },
 };
 
 export default id;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_SETTINGS, loadSettings, saveSettings } from "@/lib/storage/settings";
-import { addHistory, clearHistory, listHistory, removeHistory, HISTORY_LIMIT } from "@/lib/storage/history";
+import { addHistory, clearHistory, listHistory, removeHistory, restoreHistory, HISTORY_LIMIT } from "@/lib/storage/history";
 
 class MemoryStorage {
   map = new Map<string, string>();
@@ -71,5 +71,24 @@ describe("history", () => {
     const s = new MemoryStorage();
     s.setItem("mr:history", "[1,2");
     expect(listHistory(s)).toEqual([]);
+  });
+});
+
+describe("restoreHistory", () => {
+  it("puts back a snapshot taken before clearing (undo)", () => {
+    const s = new MemoryStorage();
+    addHistory({ url: "https://youtu.be/a", filename: "a.mp4", service: "youtube" }, s);
+    addHistory({ url: "https://youtu.be/b", filename: "b.mp4", service: "youtube" }, s);
+    const snapshot = listHistory(s);
+    clearHistory(s);
+    restoreHistory(snapshot, s);
+    expect(listHistory(s)).toEqual(snapshot);
+  });
+
+  it("drops invalid entries and keeps the limit", () => {
+    const s = new MemoryStorage();
+    const many = Array.from({ length: HISTORY_LIMIT + 5 }, (_, i) => ({ id: String(i), url: `https://x.com/${i}`, filename: "", service: null, at: i }));
+    restoreHistory([...many, { bogus: true } as never], s);
+    expect(listHistory(s)).toHaveLength(HISTORY_LIMIT);
   });
 });
