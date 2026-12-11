@@ -15,7 +15,7 @@ export function createFallbackResolver(baseUrl: string, apiKey?: string, doFetch
       const res = await doFetch(new URL("resolve", base).href, {
         method: "POST",
         headers,
-        body: JSON.stringify({ url, mode: o.mode, quality: o.videoQuality, audioFormat: o.audioFormat }),
+        body: JSON.stringify({ url, mode: o.mode, quality: o.videoQuality, audioFormat: o.audioFormat, audioBitrate: o.audioBitrate }),
         signal: AbortSignal.timeout(45_000),
         cache: "no-store",
       });

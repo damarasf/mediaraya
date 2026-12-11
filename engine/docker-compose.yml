@@ -1,0 +1,112 @@
+# Mesin Mediaraya: cobalt resmi (tanpa modifikasi) di belakang Caddy untuk HTTPS.
+# Jalankan di VPS: salin .env.example ke .env, isi, salin keys.example.json ke keys.json, lalu:
+#   docker compose up -d
+# Panduan lengkap: docs/deploy-engine.md
+
+services:
+  cobalt:
+    image: ghcr.io/imputnet/cobalt:11
+    init: true
+    read_only: true
+    restart: unless-stopped
+    container_name: cobalt
+    # Tidak dipublikasikan langsung; hanya Caddy yang menjangkau port 9000.
+    expose:
+      - "9000"
+    environment:
+      # URL publik mesin. Wajib benar, karena dipakai untuk membuat link tunnel unduhan.
+      API_URL: "https://${ENGINE_DOMAIN}/"
+
+      # Hanya pemegang API key yang boleh memakai mesin (kunci ada di keys.json).
+      API_AUTH_REQUIRED: "1"
+      API_KEY_URL: "file:///keys.json"
+
+      # CORS hanya untuk domain frontend Mediaraya.
+      CORS_WILDCARD: "0"
+      CORS_URL: "${FRONTEND_URL}"
+
+      # Batas durasi (detik) dan umur link tunnel (detik). Nilai bawaan cobalt: 10800 dan 90.
+      DURATION_LIMIT: "${DURATION_LIMIT:-10800}"
+      TUNNEL_LIFESPAN: "${TUNNEL_LIFESPAN:-90}"
+
+      # Batas unduhan tunnel per IP pengguna (bawaan cobalt: 40 per 60 detik).
+      TUNNEL_RATELIMIT_WINDOW: "${TUNNEL_RATELIMIT_WINDOW:-60}"
+      TUNNEL_RATELIMIT_MAX: "${TUNNEL_RATELIMIT_MAX:-40}"
+
+      # Mediaraya tidak memakai pemrosesan di perangkat (localProcessing selalu "disabled").
+      FORCE_LOCAL_PROCESSING: "never"
+
+      # Opsional: matikan layanan tertentu, dipisah koma (misal untuk laporan hak cipta).
+      DISABLED_SERVICES: "${DISABLED_SERVICES:-}"
+
+      # Opsional: cookie akun untuk layanan yang membatasi IP datacenter.
+      # Aktifkan juga baris volume cookies.json di bawah.
+      # COOKIE_PATH: "/cookies.json"
+
+      # Opsional: proxy keluar (misal proxy residensial) bila IP VPS diblokir YouTube.
+      # HTTP_PROXY: "${HTTP_PROXY}"
+      # HTTPS_PROXY: "${HTTPS_PROXY}"
+
+      # Opsional: poToken dan visitor_data YouTube otomatis dari yt-session-generator.
+      # YOUTUBE_SESSION_SERVER: "http://yt-session-generator:8080/"
+    volumes:
+      - ./keys.json:/keys.json:ro
+      # - ./cookies.json:/cookies.json:ro
+    labels:
+      - com.centurylinklabs.watchtower.scope=cobalt
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    container_name: caddy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      ENGINE_DOMAIN: "${ENGINE_DOMAIN}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - cobalt
+
+  # Memperbarui image cobalt otomatis (hanya kontainer berlabel scope cobalt).
+  watchtower:
+    image: ghcr.io/containrrr/watchtower
+    restart: unless-stopped
+    command: --cleanup --scope cobalt --interval 900 --include-restarting
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  # Opsional: generator poToken YouTube. Aktifkan bersama YOUTUBE_SESSION_SERVER di atas.
+  # yt-session-generator:
+  #   image: ghcr.io/imputnet/yt-session-generator:webserver
+  #   init: true
+  #   restart: unless-stopped
+  #   container_name: yt-session-generator
+  #   labels:
+  #     - com.centurylinklabs.watchtower.scope=cobalt
+
+  # Opsional: mesin cadangan yt-dlp untuk link yang tidak didukung cobalt.
+  # Aktifkan dengan: docker compose --profile fallback up -d
+  fallback:
+    profiles: ["fallback"]
+    build: ../fallback
+    read_only: true
+    restart: unless-stopped
+    container_name: mediaraya-fallback
+    expose:
+      - "8000"
+    tmpfs:
+      - /tmp
+    environment:
+      FALLBACK_API_KEY: "${FALLBACK_API_KEY}"
+      DURATION_LIMIT: "${DURATION_LIMIT:-10800}"
+      TUNNEL_LIFESPAN: "${TUNNEL_LIFESPAN:-90}"
+      MAX_JOBS: "${FALLBACK_MAX_JOBS:-2}"
+
+volumes:
+  caddy_data:
+  caddy_config:

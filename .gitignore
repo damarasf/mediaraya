@@ -55,3 +55,4 @@ docs/claude/
 /.lighthouseci/
 __pycache__/
 .venv/
+.pytest_cache/

@@ -14,7 +14,7 @@ describe("fallback resolver", () => {
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe("https://fb.example.com/resolve");
     expect(new Headers(init.headers).get("authorization")).toBe("Api-Key key-9");
-    expect(JSON.parse(String(init.body))).toEqual({ url: "https://example.org/v", mode: "audio", quality: "720", audioFormat: "mp3" });
+    expect(JSON.parse(String(init.body))).toEqual({ url: "https://example.org/v", mode: "audio", quality: "720", audioFormat: "mp3", audioBitrate: "128" });
   });
 
   it("returns null when the fallback is down", async () => {

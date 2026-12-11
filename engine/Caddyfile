@@ -1,0 +1,18 @@
+# HTTPS otomatis (Let's Encrypt) untuk domain mesin.
+{$ENGINE_DOMAIN} {
+	encode zstd gzip
+
+	# Jangan simpan URL permintaan (berisi link tunnel) di log akses.
+	log {
+		output discard
+	}
+
+	# Mesin cadangan (opsional, profil "fallback").
+	handle_path /fallback/* {
+		reverse_proxy fallback:8000
+	}
+
+	handle {
+		reverse_proxy cobalt:9000
+	}
+}

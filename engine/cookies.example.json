@@ -1,0 +1,7 @@
+{
+  "instagram": ["mid=<ganti>; ig_did=<ganti>; csrftoken=<ganti>; ds_user_id=<ganti>; sessionid=<ganti>"],
+  "twitter": ["auth_token=<ganti>; ct0=<ganti>"],
+  "reddit": ["client_id=<ganti>; client_secret=<ganti>; refresh_token=<ganti>"],
+  "youtube": ["cookie=<ganti>; b=<ganti>"],
+  "vimeo": ["access_token=<ganti>"]
+}

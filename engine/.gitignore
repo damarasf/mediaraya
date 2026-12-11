@@ -1,0 +1,4 @@
+# Rahasia mesin: jangan pernah di-commit.
+.env
+keys.json
+cookies.json
