@@ -1,0 +1,56 @@
+/* Mediaraya design tokens · tema "Zamrud"
+ * genre: modern-minimal · aksen tunggal teal · netral stone hangat
+ * Semua warna komponen HARUS lewat token ini. Kontras sudah dicek (WCAG AA).
+ * radius: kontrol 12px · panel 20px · chip/segmen pill
+ */
+:root {
+  color-scheme: light;
+  --color-paper: oklch(98.4% 0.003 90);
+  --color-paper-2: oklch(96.2% 0.005 90);
+  --color-panel: oklch(99.5% 0.002 90);
+  --color-ink: oklch(22% 0.01 60);
+  --color-ink-2: oklch(38% 0.01 60);
+  --color-muted: oklch(48% 0.01 60);
+  --color-line: oklch(89% 0.006 90);
+  --color-line-strong: oklch(62% 0.01 90);
+  --color-accent: oklch(51% 0.096 186);
+  --color-accent-hover: oklch(46% 0.09 186);
+  --color-accent-ink: oklch(98.5% 0.01 186);
+  --color-accent-soft: oklch(94% 0.03 186);
+  --color-accent-text: oklch(47% 0.09 186);
+  --color-danger: oklch(52% 0.16 28);
+  --color-danger-soft: oklch(95% 0.03 28);
+  --color-focus: oklch(51% 0.096 186);
+  --color-shadow: oklch(40% 0.03 90 / 0.08);
+
+  --radius-control: 12px;
+  --radius-panel: 20px;
+  --radius-gate: 999px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 420ms;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: oklch(17% 0.012 175);
+  --color-paper-2: oklch(21% 0.014 175);
+  --color-panel: oklch(22.5% 0.015 175);
+  --color-ink: oklch(94% 0.008 170);
+  --color-ink-2: oklch(82% 0.01 170);
+  --color-muted: oklch(72% 0.012 170);
+  --color-line: oklch(30% 0.015 175);
+  --color-line-strong: oklch(54% 0.015 175);
+  --color-accent: oklch(78% 0.13 182);
+  --color-accent-hover: oklch(83% 0.12 182);
+  --color-accent-ink: oklch(20% 0.04 185);
+  --color-accent-soft: oklch(30% 0.05 182);
+  --color-accent-text: oklch(80% 0.12 182);
+  --color-danger: oklch(72% 0.14 25);
+  --color-danger-soft: oklch(27% 0.05 25);
+  --color-focus: oklch(78% 0.13 182);
+  --color-shadow: oklch(5% 0.01 175 / 0.5);
+}
