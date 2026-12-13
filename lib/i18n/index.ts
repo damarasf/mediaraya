@@ -25,6 +25,14 @@ export function format(template: string, values: Record<string, string | number>
   );
 }
 
+/** Teks berbilang: bentuk tunggal dipakai untuk tepat satu, bentuk jamak untuk sisanya. */
+export type Plural = { one: string; other: string };
+
+/** Pilih bentuk tunggal atau jamak sesuai `count`, lalu isi placeholder-nya. */
+export function formatCount(forms: Plural, count: number, values: Record<string, string | number> = {}): string {
+  return format(count === 1 ? forms.one : forms.other, { ...values, count });
+}
+
 /** Pilih locale dari cookie, lalu header Accept-Language, lalu bawaan. */
 export function pickLocale(cookieValue: string | undefined, acceptLanguage: string | null): Locale {
   if (isLocale(cookieValue)) return cookieValue;

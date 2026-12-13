@@ -14,7 +14,7 @@ const id: Record<LegalSlug, LegalDoc> = {
       {
         heading: "Cara kerjanya",
         body: [
-          "Anda menempelkan link dan memilih format. Server Mediaraya memeriksa link itu, lalu meneruskannya ke mesin pengunduh. Mesin mengembalikan alamat unduhan, dan browser Anda mengambil file langsung dari mesin.",
+          "Anda menempelkan link dan memilih format. Server Mediaraya memeriksa link itu, lalu meneruskannya ke mesin pengunduh. Mesin mengembalikan alamat unduhan, dan browser Anda mengambil file langsung dari mesin atau dari server platform.",
           "File media tidak pernah lewat atau tersimpan di server Mediaraya.",
         ],
       },
@@ -67,7 +67,7 @@ const id: Record<LegalSlug, LegalDoc> = {
         heading: "Saat Anda memproses link",
         body: [
           "Link dan pilihan format dikirim ke server Mediaraya, lalu diteruskan ke mesin pengunduh. Link dikirim di isi permintaan, bukan di alamat URL, dan kami tidak mencatatnya di log.",
-          "Alamat IP Anda dipakai untuk membatasi jumlah permintaan. Data itu hanya disimpan selama jendela pembatasan berlaku, biasanya satu menit.",
+          "Alamat IP Anda dipakai untuk membatasi jumlah permintaan. Data itu hanya disimpan selama masa pembatasan berlaku, biasanya satu menit.",
         ],
       },
       {
@@ -98,7 +98,7 @@ const id: Record<LegalSlug, LegalDoc> = {
         heading: "Yang perlu diketahui",
         body: [
           "Mediaraya tidak menyimpan atau menghosting media. File berasal langsung dari platform asal, jadi penghapusan konten aslinya harus diajukan ke platform tersebut.",
-          "Operator instance ini dapat membatasi layanan atau link tertentu di mesinnya.",
+          "Pengelola situs ini dapat membatasi layanan atau link tertentu di mesinnya.",
         ],
       },
       {
@@ -119,7 +119,7 @@ const en: Record<LegalSlug, LegalDoc> = {
       {
         heading: "How it works",
         body: [
-          "You paste a link and pick a format. The Mediaraya server checks the link and passes it to the download engine. The engine returns a download address, and your browser fetches the file directly from the engine.",
+          "You paste a link and pick a format. The Mediaraya server checks the link and passes it to the download engine. The engine returns a download address, and your browser fetches the file directly from the engine or the platform's server.",
           "Media files never pass through or stay on the Mediaraya server.",
         ],
       },
@@ -201,7 +201,7 @@ const en: Record<LegalSlug, LegalDoc> = {
         heading: "Good to know",
         body: [
           "Mediaraya stores and hosts no media. Files come straight from the source platform, so removing the original content must be requested from that platform.",
-          "The operator of this instance can restrict specific services or links on its engine.",
+          "Whoever runs this site can restrict specific services or links on its engine.",
         ],
       },
       {

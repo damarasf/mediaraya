@@ -29,7 +29,7 @@ yt-session-generator, cookie akun cadangan, proxy keluar, atau rotasi IPv6.
 Beberapa layanan membatasi akses tanpa login dari IP datacenter. Isi entri layanan
 itu di `cookies.json` (pakai akun cadangan) dan aktifkan `COOKIE_PATH`.
 
-## "Terlalu banyak permintaan"
+## "Terlalu cepat"
 
 - Pengguna terkena batas `RATE_LIMIT_MAX` per `RATE_LIMIT_WINDOW`. Naikkan bila wajar.
 - Unduhan massal otomatis menunggu dan mencoba lagi satu kali saat terkena batas.
@@ -42,11 +42,11 @@ link baru. Untuk file besar di koneksi lambat, naikkan `TUNNEL_LIFESPAN` di mesi
 
 ## "Butuh pemrosesan di perangkat"
 
-Cobalt membalas `local-processing` untuk media yang harus digabung di browser.
+cobalt membalas `local-processing` untuk media yang harus digabung di browser.
 Mediaraya selalu meminta `localProcessing: "disabled"`; bila pesan ini tetap muncul,
 pastikan `FORCE_LOCAL_PROCESSING` di mesin bernilai `never`.
 
-## Carousel: "Unduh semua" hanya mengunduh sebagian
+## Carousel: tidak semua item terunduh
 
 Browser memblokir banyak unduhan beruntun dari domain lain. Setel
 `COBALT_ALWAYS_PROXY=1` agar semua item lewat tunnel mesin, lalu izinkan

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { CheckCircle, Circle, DownloadSimple, FilmStrip, Image as ImageIcon, MusicNotes } from "@phosphor-icons/react";
-import { format } from "@/lib/i18n";
+import { format, formatCount } from "@/lib/i18n";
 import { useI18n } from "@/lib/client/i18n";
 import { triggerDownload } from "@/lib/client/trigger-download";
 import type { ResolveResult } from "@/lib/cobalt/types";
@@ -42,7 +42,7 @@ export function PickerGrid({ picker, newTab }: { picker: Picker; newTab: boolean
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="font-semibold text-ink">{format(t.result.pickerTitle, { count: picker.items.length })}</p>
+          <p className="font-semibold text-ink">{formatCount(t.result.pickerTitle, picker.items.length)}</p>
           <p className="text-sm text-muted">{t.result.pickerHint}</p>
         </div>
         <button
@@ -111,7 +111,7 @@ export function PickerGrid({ picker, newTab }: { picker: Picker; newTab: boolean
           <DownloadSimple size={20} weight="bold" aria-hidden="true" />
           {progress
             ? format(t.result.downloading, { done: progress.done, total: progress.total })
-            : format(t.result.downloadSelected, { count: selected.size })}
+            : formatCount(t.result.downloadSelected, selected.size)}
         </button>
         {picker.audio ? (
           <button

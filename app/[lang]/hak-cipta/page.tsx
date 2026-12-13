@@ -13,7 +13,7 @@ export default async function Page({ params }: PageProps<"/[lang]/hak-cipta">) {
   const contact = {
     label: lang === "en" ? "Contact" : "Kontak",
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || undefined,
-    fallback: lang === "en" ? "Contact the operator of this instance." : "Hubungi operator instance ini.",
+    fallback: lang === "en" ? "The site owner has not listed a contact address yet." : "Pengelola situs ini belum mencantumkan alamat kontak.",
   };
   return <LegalArticle doc={getLegal(lang, "hak-cipta")} contact={contact} />;
 }

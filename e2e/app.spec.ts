@@ -13,7 +13,7 @@ test("bulk page removes duplicates and reports each link", async ({ page }) => {
   await page
     .getByRole("textbox")
     .fill(["https://youtu.be/abc", "https://www.youtube.com/watch?v=abc&utm_source=x", "https://www.youtube.com/watch?v=private2", "not a link"].join("\n"));
-  await expect(page.getByText("2 unique links, 1 duplicates removed, 1 lines are not links")).toBeVisible();
+  await expect(page.getByText("2 unique links, 1 duplicate removed, 1 line is not a link")).toBeVisible();
   await page.getByRole("button", { name: "Process all" }).click();
   await expect(page.getByText("1 done, 1 failed of 2")).toBeVisible();
   await expect(page.getByRole("button", { name: "Retry failed" })).toBeVisible();

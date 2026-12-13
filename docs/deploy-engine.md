@@ -85,7 +85,7 @@ dan [protect-an-instance.md](https://github.com/imputnet/cobalt/blob/main/docs/p
 ## YouTube dan IP datacenter
 
 YouTube **sering memblokir IP datacenter** (VPS, cloud). Gejalanya: link YouTube
-gagal dengan pesan "YouTube sedang menolak mesin" (kode cobalt `youtube.login`,
+gagal dengan pesan "YouTube sedang memblokir mesin" (kode cobalt `youtube.login`,
 `youtube.no_session_tokens`, atau `fetch.fail`), sementara layanan lain normal.
 Ini bukan bug Mediaraya. Pilihan yang didukung cobalt, dari yang paling ringan:
 

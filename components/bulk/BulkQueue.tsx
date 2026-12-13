@@ -7,7 +7,7 @@ import { ArrowClockwise, ArrowSquareOut, CheckCircle, CircleNotch, Clock, Stop, 
 import { dedupeLinks } from "@/lib/links/normalize";
 import { detectPlatform } from "@/lib/platforms";
 import { errorGroup } from "@/lib/cobalt/errors";
-import { format } from "@/lib/i18n";
+import { format, formatCount } from "@/lib/i18n";
 import { useI18n } from "@/lib/client/i18n";
 import { requestResolve } from "@/lib/client/resolve";
 import { turnstileToken } from "@/lib/client/turnstile";
@@ -77,9 +77,9 @@ export function BulkQueue() {
         className="mt-2 w-full resize-y rounded-[var(--radius-control)] border border-line-strong bg-paper p-4 font-mono text-[0.95rem] leading-relaxed text-ink placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 disabled:opacity-70"
       />
       <p className="mt-2 text-sm text-muted" aria-live="polite">
-        {format(t.bulk.count, { count: parsed.links.length })}
-        {parsed.duplicates ? `, ${format(t.bulk.duplicates, { count: parsed.duplicates })}` : ""}
-        {parsed.invalid ? `, ${format(t.bulk.invalid, { count: parsed.invalid })}` : ""}
+        {formatCount(t.bulk.count, parsed.links.length)}
+        {parsed.duplicates ? `, ${formatCount(t.bulk.duplicates, parsed.duplicates)}` : ""}
+        {parsed.invalid ? `, ${formatCount(t.bulk.invalid, parsed.invalid)}` : ""}
       </p>
 
       <div className="mt-4 flex flex-wrap gap-2">
