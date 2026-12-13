@@ -1,4 +1,6 @@
+import { EnvelopeSimple, InstagramLogo } from "@phosphor-icons/react/dist/ssr";
 import { COBALT_REPO, type LegalDoc } from "@/lib/content/legal";
+import type { ContactSection } from "@/lib/content/contact";
 
 /** Ubah URL repo cobalt di teks menjadi tautan, sisanya teks biasa. */
 function Paragraph({ text }: { text: string }) {
@@ -15,7 +17,7 @@ function Paragraph({ text }: { text: string }) {
   );
 }
 
-export function LegalArticle({ doc, contact }: { doc: LegalDoc; contact?: { label: string; email?: string; fallback: string } }) {
+export function LegalArticle({ doc, contact }: { doc: LegalDoc; contact?: ContactSection }) {
   return (
     <article className="mx-auto max-w-2xl px-4 pb-16 pt-8 sm:px-6 md:pt-14">
       <h1 className="text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] text-ink sm:text-[2.5rem]">{doc.title}</h1>
@@ -34,15 +36,28 @@ export function LegalArticle({ doc, contact }: { doc: LegalDoc; contact?: { labe
         {contact ? (
           <section>
             <h2 className="text-xl font-semibold text-ink">{contact.label}</h2>
-            <p className="mt-3 text-ink-2">
-              {contact.email ? (
-                <a href={`mailto:${contact.email}`} className="font-medium text-accent-text underline underline-offset-4 hover:no-underline">
-                  {contact.email}
-                </a>
-              ) : (
-                contact.fallback
-              )}
-            </p>
+            {contact.links.length ? (
+              <ul className="mt-3 space-y-2 text-ink-2">
+                {contact.links.map((link) => {
+                  const Icon = link.kind === "instagram" ? InstagramLogo : EnvelopeSimple;
+                  return (
+                    <li key={link.href} className="flex items-center gap-2">
+                      <Icon aria-hidden size={20} className="shrink-0 text-muted" />
+                      <span className="sr-only">{link.kind === "instagram" ? "Instagram" : "Email"}: </span>
+                      <a
+                        href={link.href}
+                        {...(link.kind === "instagram" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        className="inline-flex min-h-11 items-center font-medium text-accent-text underline underline-offset-4 hover:no-underline"
+                      >
+                        {link.text}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="mt-3 text-ink-2">{contact.fallback}</p>
+            )}
           </section>
         ) : null}
       </div>

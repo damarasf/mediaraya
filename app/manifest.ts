@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: "/",
     name: "Mediaraya",
     short_name: "Mediaraya",
-    description: "Satu pintu, semua media. Unduh video dan audio tanpa login, tanpa iklan, tanpa pelacak.",
+    description: "Satu pintu, semua media. Unduh video dan audio tanpa login, iklan, atau pelacak.",
     lang: "id",
     start_url: "/",
     scope: "/",

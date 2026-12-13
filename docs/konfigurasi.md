@@ -28,7 +28,8 @@ atau README. Contohnya ada di `.env.example`.
 | `FALLBACK_API_URL` | tidak | URL mesin cadangan, misalnya `https://engine.domainanda.com/fallback/`. |
 | `FALLBACK_API_KEY` | tidak | Kunci mesin cadangan. |
 | `NEXT_PUBLIC_SITE_URL` | ya | URL publik situs, untuk metadata dan Open Graph. HSTS aktif bila diawali `https://`. |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | tidak | Email laporan hak cipta di `/hak-cipta`. |
+| `NEXT_PUBLIC_CONTACT_INSTAGRAM` | tidak | Akun Instagram pengelola (`nama`, `@nama`, atau URL profil). Tampil di `/tentang` dan `/hak-cipta`. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | tidak | Email pengelola. Tampil di tempat yang sama. |
 
 Variabel `NEXT_PUBLIC_*` dibaca saat build. Setelah mengubahnya, build ulang.
 

@@ -9,7 +9,7 @@ const COBALT = "https://github.com/imputnet/cobalt";
 const id: Record<LegalSlug, LegalDoc> = {
   tentang: {
     title: "Tentang Mediaraya",
-    lede: "Satu pintu untuk mengunduh video dan audio dari link publik. Tanpa akun, tanpa iklan, tanpa pelacak.",
+    lede: "Satu pintu untuk mengunduh video dan audio dari link publik. Tidak perlu akun, dan tidak ada iklan maupun pelacak.",
     blocks: [
       {
         heading: "Cara kerjanya",
@@ -114,7 +114,7 @@ const id: Record<LegalSlug, LegalDoc> = {
 const en: Record<LegalSlug, LegalDoc> = {
   tentang: {
     title: "About Mediaraya",
-    lede: "One door for downloading video and audio from public links. No account, no ads, no trackers.",
+    lede: "One door for downloading video and audio from public links. You need no account, and there are no ads or trackers.",
     blocks: [
       {
         heading: "How it works",

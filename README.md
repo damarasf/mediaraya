@@ -5,7 +5,7 @@
 Mediaraya adalah situs untuk mengunduh video dan audio dari link publik YouTube
 (termasuk Shorts dan Music), Instagram (termasuk carousel), TikTok, Facebook, X,
 SoundCloud, Reddit, Vimeo, Pinterest, Bluesky, dan layanan lain yang didukung mesinnya.
-Tanpa login, tanpa iklan, tanpa pelacak.
+Tidak perlu login, dan tidak ada iklan maupun pelacak.
 
 ## Fitur
 
@@ -112,7 +112,8 @@ README, atau commit.
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | tidak | Cloudflare Turnstile |
 | `FALLBACK_API_URL`, `FALLBACK_API_KEY` | tidak | Mesin cadangan yt-dlp |
 | `NEXT_PUBLIC_SITE_URL` | ya | URL publik situs |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | tidak | Kontak laporan hak cipta |
+| `NEXT_PUBLIC_CONTACT_INSTAGRAM` | tidak | Akun Instagram pengelola untuk kontak |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | tidak | Email pengelola untuk kontak |
 
 ### Mesin (`engine/.env`)
 
