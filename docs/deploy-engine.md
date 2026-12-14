@@ -18,7 +18,9 @@ Panduan ini memakai image resmi `ghcr.io/imputnet/cobalt:11` **tanpa modifikasi*
 
 Railway atau Fly.io juga bisa menjalankan image cobalt, tetapi Watchtower (pembaru
 otomatis) butuh akses ke Docker socket sehingga hanya berfungsi di VPS. Untuk jalur
-tanpa biaya, lihat [Alternatif gratis: Render](#alternatif-gratis-render).
+tanpa biaya, lihat [Alternatif gratis: Render](#alternatif-gratis-render). Untuk
+panel Easypanel atau Coolify, ikuti [deploy-easypanel.md](deploy-easypanel.md) atau
+[deploy-coolify.md](deploy-coolify.md).
 
 Mesin tidak bisa dijalankan di Vercel. Vercel tidak menjalankan image Docker, dan
 kebijakan penggunaannya melarang proxy maupun hosting media, padahal tunnel cobalt

@@ -90,9 +90,18 @@ pytest -q
 
 ## Deploy
 
-1. **Mesin dulu**: [docs/deploy-engine.md](docs/deploy-engine.md) (VPS, Docker, Caddy,
-   API key, CORS, opsi YouTube).
-2. **Lalu situs**: [docs/konfigurasi.md](docs/konfigurasi.md) (variabel lingkungan, Upstash, Turnstile).
+Pilih salah satu jalur:
+
+| Jalur | Situs | Mesin | Panduan |
+|---|---|---|---|
+| Gratis | Vercel Hobby | Render Free atau komputer sendiri | [docs/deploy-vercel.md](docs/deploy-vercel.md) |
+| Easypanel | VPS Anda | VPS yang sama | [docs/deploy-easypanel.md](docs/deploy-easypanel.md) |
+| Coolify | VPS Anda | VPS yang sama | [docs/deploy-coolify.md](docs/deploy-coolify.md) |
+| VPS manual | platform Next.js mana pun | Docker Compose + Caddy | [docs/deploy-engine.md](docs/deploy-engine.md) |
+
+Rincian mesin (API key, CORS, opsi YouTube) ada di
+[docs/deploy-engine.md](docs/deploy-engine.md), dan semua variabel situs ada di
+[docs/konfigurasi.md](docs/konfigurasi.md).
 
 ## Variabel lingkungan
 

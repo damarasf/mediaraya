@@ -7,7 +7,10 @@ beberapa rute API kecil (`/api/resolve`, `/api/services`, `/api/health`,
 `/api/preview`). **File media tidak pernah lewat server situs**: browser mengunduh
 langsung dari mesin. Tidak ada ffmpeg atau yt-dlp di server situs.
 
-Siapkan mesin lebih dulu: [deploy-engine.md](deploy-engine.md).
+Siapkan mesin lebih dulu: [deploy-engine.md](deploy-engine.md). Panduan langkah demi
+langkah per platform: [Vercel](deploy-vercel.md), [Easypanel](deploy-easypanel.md),
+dan [Coolify](deploy-coolify.md). Untuk Easypanel, Coolify, atau server Docker lain,
+repo menyertakan `Dockerfile` yang membangun situs dalam mode standalone.
 
 ## Variabel lingkungan
 
