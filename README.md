@@ -9,7 +9,7 @@ Tidak perlu login, dan tidak ada iklan maupun pelacak.
 
 ## Fitur
 
-- Tempel link, deteksi platform otomatis, tombol **Tempel** dan Ctrl/Cmd+V di mana saja.
+- Tempel link lewat tombol **Tempel** atau Ctrl/Cmd+V di mana saja, dan platformnya terdeteksi otomatis.
 - Mode **Otomatis**, **Audio saja**, **Video tanpa suara**.
 - Video 144p sampai 8K (bawaan 1080p di desktop, 720p di ponsel); audio MP3, OGG, WAV,
   Opus, atau format asli, 64 sampai 320 kbps.
@@ -18,7 +18,7 @@ Tidak perlu login, dan tidak ada iklan maupun pelacak.
   otomatis untuk gangguan sementara.
 - Daftar layanan diambil langsung dari mesin, jadi selalu sesuai kenyataan.
 - Pratinjau judul dan thumbnail lewat oEmbed resmi platform (bisa dimatikan).
-- Unduh massal dengan penghapusan duplikat, antrean berurutan, dan ulangi yang gagal.
+- Unduh massal dengan penghapusan duplikat, antrean berurutan, dan tombol untuk mengulang yang gagal.
 - Riwayat lokal (bisa dihapus, ada tombol Urungkan) dan halaman pengaturan.
 - Tema terang dan gelap, bahasa Indonesia dan Inggris.
 - PWA yang bisa dipasang, dengan **Bagikan ke Mediaraya** (Web Share Target).

@@ -40,7 +40,7 @@ itu di `cookies.json` (pakai akun cadangan) dan aktifkan `COOKIE_PATH`.
 Link tunnel berlaku 90 detik (`TUNNEL_LIFESPAN`). Tekan **Unduh** sekali lagi untuk
 link baru. Untuk file besar di koneksi lambat, naikkan `TUNNEL_LIFESPAN` di mesin.
 
-## "Butuh pemrosesan di perangkat"
+## "Perlu diproses di perangkat"
 
 cobalt membalas `local-processing` untuk media yang harus digabung di browser.
 Mediaraya selalu meminta `localProcessing: "disabled"`; bila pesan ini tetap muncul,
