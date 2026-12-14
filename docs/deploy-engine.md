@@ -17,7 +17,12 @@ Panduan ini memakai image resmi `ghcr.io/imputnet/cobalt:11` **tanpa modifikasi*
 - Port 80 dan 443 terbuka (untuk sertifikat HTTPS otomatis dari Caddy).
 
 Railway atau Fly.io juga bisa menjalankan image cobalt, tetapi Watchtower (pembaru
-otomatis) butuh akses ke Docker socket sehingga hanya berfungsi di VPS.
+otomatis) butuh akses ke Docker socket sehingga hanya berfungsi di VPS. Untuk jalur
+tanpa biaya, lihat [Alternatif gratis: Render](#alternatif-gratis-render).
+
+Mesin tidak bisa dijalankan di Vercel. Vercel tidak menjalankan image Docker, dan
+kebijakan penggunaannya melarang proxy maupun hosting media, padahal tunnel cobalt
+mengalirkan file media lewat servernya.
 
 ## Langkah
 
@@ -81,6 +86,60 @@ informasi tentang unduhan pengguna.
 Daftar lengkap variabel ada di dokumentasi resmi:
 [api-env-variables.md](https://github.com/imputnet/cobalt/blob/main/docs/api-env-variables.md)
 dan [protect-an-instance.md](https://github.com/imputnet/cobalt/blob/main/docs/protect-an-instance.md).
+
+## Alternatif gratis: Render
+
+Paket Free Render bisa menjalankan image cobalt apa adanya, dengan alamat HTTPS tetap
+(`https://<nama>.onrender.com/`). File [`render.yaml`](../render.yaml) di akar repo
+sudah berisi pengaturan yang sama dengan `docker-compose.yml`, minus Caddy (HTTPS
+ditangani Render) dan Watchtower.
+
+Batasan paket Free yang perlu diterima:
+
+- Mesin tidur setelah 15 menit tanpa permintaan dan butuh sekitar satu menit untuk
+  bangun. Mediaraya menunggu jawaban mesin paling lama 20 detik, jadi permintaan
+  pertama setelah sepi biasanya gagal dengan pesan mesin sibuk. Membuka halaman situs
+  sudah membangunkan mesin, karena footer memeriksa status mesin. Setelah sekitar
+  satu menit, unduhan berjalan normal.
+- Alamat IP Render milik pusat data, jadi YouTube kemungkinan sering memblokir mesin
+  (lihat bagian berikutnya). Platform lain biasanya tidak terpengaruh.
+- Jam pakai dan bandwidth gratis dibatasi per bulan. Angkanya berubah sewaktu-waktu,
+  jadi cek di [halaman paket Free Render](https://render.com/docs/free).
+
+Langkah:
+
+1. Buat API key (UUIDv4), lalu salin `engine/keys.example.json` dan ganti kunci
+   contohnya dengan kunci baru:
+
+   ```bash
+   python3 -c "import uuid; print(uuid.uuid4())"
+   ```
+
+2. Push repo ke GitHub. Di dashboard Render, pilih **New → Blueprint**, sambungkan repo
+   ini, lalu Render membaca `render.yaml`.
+3. Render meminta dua nilai:
+   - `API_URL`: alamat layanan, misalnya `https://mediaraya-engine.onrender.com/`.
+     Kalau nama `mediaraya-engine` sudah dipakai orang lain, Render memberi akhiran
+     acak. Isi dulu tebakan terbaik, lalu perbaiki setelah alamat aslinya terlihat
+     di halaman layanan.
+   - `CORS_URL`: alamat situs, misalnya `https://mediaraya.vercel.app`.
+4. Buka layanan `mediaraya-engine` → **Environment** → **Secret Files**. Tambahkan
+   file bernama `keys.json` berisi daftar kunci dari langkah 1. Render memasangnya di
+   `/etc/secrets/keys.json`, lokasi yang sudah ditunjuk `API_KEY_URL`. Deploy pertama
+   di langkah 2 boleh jadi gagal karena file ini belum ada; itu wajar.
+5. Deploy ulang (**Manual Deploy → Deploy latest reference**), lalu uji:
+
+   ```bash
+   curl https://mediaraya-engine.onrender.com/
+   ```
+
+   Respons JSON berisi `cobalt.version` berarti mesin siap.
+6. Di Vercel, isi `COBALT_API_URLS` dengan alamat yang sama (diakhiri `/`) dan
+   `COBALT_API_KEY` dengan kunci dari langkah 1, lalu redeploy situs.
+
+Kalau log Render menunjukkan `keys.json` tidak bisa dibaca, periksa nama Secret File
+(harus persis `keys.json`) dan isinya (JSON valid). Untuk menaikkan versi mayor cobalt,
+ubah tag image di `render.yaml` setelah membaca catatan rilisnya.
 
 ## YouTube dan IP datacenter
 

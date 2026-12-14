@@ -1,0 +1,53 @@
+# Mesin Mediaraya di Render (paket Free): cobalt resmi, tanpa modifikasi.
+# Panduan lengkap: docs/deploy-engine.md, bagian "Alternatif gratis: Render".
+#
+# Situs Next.js TIDAK dideploy dari file ini; situs tetap di Vercel.
+# Daftar API key (keys.json) dipasang sebagai Secret File di dashboard Render,
+# bukan di repo ini.
+
+services:
+  - type: web
+    name: mediaraya-engine
+    runtime: image
+    plan: free
+    region: singapore
+    image:
+      url: ghcr.io/imputnet/cobalt:11
+    # cobalt menjawab JSON info instance di "/" bila sehat.
+    healthCheckPath: /
+    envVars:
+      # Render meneruskan lalu lintas ke PORT (bawaan 10000); cobalt membaca API_PORT.
+      - key: PORT
+        value: "10000"
+      - key: API_PORT
+        value: "10000"
+
+      # URL publik mesin, misalnya https://mediaraya-engine.onrender.com/
+      # Diisi saat membuat Blueprint karena alamatnya baru diketahui setelah layanan dibuat.
+      - key: API_URL
+        sync: false
+
+      # Hanya pemegang API key yang boleh memakai mesin.
+      # keys.json diunggah sebagai Secret File, yang Render pasang di /etc/secrets/.
+      - key: API_AUTH_REQUIRED
+        value: "1"
+      - key: API_KEY_URL
+        value: file:///etc/secrets/keys.json
+
+      # CORS hanya untuk domain situs Mediaraya (misalnya https://mediaraya.vercel.app).
+      - key: CORS_WILDCARD
+        value: "0"
+      - key: CORS_URL
+        sync: false
+
+      # Sama dengan engine/docker-compose.yml.
+      - key: DURATION_LIMIT
+        value: "10800"
+      - key: TUNNEL_LIFESPAN
+        value: "90"
+      - key: TUNNEL_RATELIMIT_WINDOW
+        value: "60"
+      - key: TUNNEL_RATELIMIT_MAX
+        value: "40"
+      - key: FORCE_LOCAL_PROCESSING
+        value: never
